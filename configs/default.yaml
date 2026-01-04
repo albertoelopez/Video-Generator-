@@ -1,0 +1,73 @@
+app:
+  name: "AI Video Generator"
+  version: "0.1.0"
+  output_dir: "./outputs"
+  temp_dir: "./temp"
+  device: "cuda"
+  dtype: "float16"
+
+tts:
+  engine: "chatterbox"
+  chatterbox:
+    model_path: "./models/chatterbox"
+    device: "cuda"
+    sample_rate: 24000
+    emotion_exaggeration: 1.0
+
+llm:
+  primary: "groq"
+  fallback: "ollama"
+  groq:
+    model: "llama-3.3-70b-versatile"
+    max_tokens: 1024
+    temperature: 0.7
+  ollama:
+    model: "llama3.2"
+    host: "http://localhost:11434"
+    max_tokens: 1024
+    temperature: 0.7
+
+animation:
+  default_engine: "latentsync"
+
+  echomimic_v3:
+    model_path: "./models/echomimic_v3"
+    guidance_scale: 4.5
+    audio_guidance_scale: 2.9
+    num_inference_steps: 20
+    fps: 25
+    width: 768
+    height: 768
+    enable_teacache: true
+    teacache_threshold: 0.05
+
+  latentsync:
+    model_path: "./models/latentsync"
+    version: "1.6"
+    inference_steps: 20
+    guidance_scale: 1.5
+    width: 512
+    height: 512
+    enable_deepcache: true
+    cache_interval: 3
+
+  hallo3:
+    model_path: "./models/hallo3"
+    sampling_fps: 25
+    sampling_num_frames: 13
+    width: 480
+    height: 720
+
+pipeline:
+  max_video_length: 60
+  audio_sample_rate: 16000
+  video_fps: 25
+  video_codec: "libx264"
+  audio_codec: "aac"
+  quality_preset: "medium"
+
+web:
+  host: "0.0.0.0"
+  port: 7860
+  share: false
+  max_queue: 10
