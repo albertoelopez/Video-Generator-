@@ -1,11 +1,14 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@source "../index.html";
+@source "./**/*.tsx";
 
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
 }
 
 body {
-  @apply bg-gray-950 text-gray-100 min-h-screen m-0;
+  background-color: #030712;
+  color: #f3f4f6;
+  min-height: 100vh;
+  margin: 0;
 }
