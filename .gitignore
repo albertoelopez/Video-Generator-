@@ -104,3 +104,7 @@ Thumbs.db
 *.pt
 *.pth
 *.ckpt
+
+# Node
+node_modules/
+dist/
